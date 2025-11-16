@@ -23,37 +23,50 @@ Tiles are independent, allowing parallel execution. Taskflow expresses this as a
 ## 4. Installation Instructions
 
 Install dependencies:
+```bash
 sudo apt update
 sudo apt install g++ cmake git graphviz
-
+```
 Clone this repository:
+```bash
 git clone <your_repo_url> parallel-taskflow-pipeline
 cd parallel-taskflow-pipeline
+```
 
 Download Taskflow:
-mkdir -p deps
+```bash
+mkdir -p 
+cd deps
 git clone https://github.com/taskflow/taskflow.git deps/taskflow
+```
 
 Build (g++):
+```bash
 g++ -std=c++17 main.cpp -I deps/taskflow -pthread -O3 -o taskflow_matrix
+```
 
 Or using CMake:
+```bash
 mkdir build && cd build
 cmake ..
 cmake --build .
-
+```
 ## 5. Usage
 Default:
+```bash
 ./taskflow_matrix
+```
 
-Options:
--n <size>   Matrix dimension
--t <tile>   Tile size
--s <seed>   Random seed
---no-dot    Disable DAG output
+Options: <br>
+-n <size>   Matrix dimension <br>
+-t <tile>   Tile size <br>
+-s <seed>   Random seed <br>
+--no-dot    Disable DAG output <br>
 
 Example:
+```bash
 ./taskflow_matrix -n 1024 -t 128 -s 42
+```
 
 ## 6. Real-World Applications
 - HPC dense linear algebra  
@@ -73,26 +86,28 @@ Example:
 - Fully configurable tile & matrix sizes
 
 ## 8. Algorithm Explanation
-Blocked GEMM:
-C(I,J) = ΣK A(I,K) × B(K,J)
-Reduces cache misses; improves throughput; used in BLAS/MKL.
+- Blocked GEMM: <br>
+C(I,J) = ΣK A(I,K) × B(K,J) <br>
+Reduces cache misses; improves throughput; used in BLAS/MKL. <br>
 
-Parallelism:
-One task per tile. Taskflow schedules tile tasks across CPU cores.
 
-Verification:
+- Parallelism: <br>
+One task per tile. Taskflow schedules tile tasks across CPU cores. <br>
+
+
+- Verification: <br>
 Sequential GEMM used as a reference.
 Floating-point tolerance 1e-6.
 
 ## 9. Example Output Summary
-Matrix N=512, tile=64
-A: Generated matrices
-C: Blocked addition complete
-B: Blocked multiplication complete
+Matrix N=512, tile=64 <br>
+A: Generated matrices <br>
+C: Blocked addition complete <br>
+B: Blocked multiplication complete <br>
 
-Speedup, timing breakdown, and verification results printed.
+Speedup, timing breakdown, and verification results printed. <br>
 
-DOT graph saved to taskflow_graph.dot
+DOT graph saved to taskflow_graph.dot <br>
 
 ## 10. Learning Resources
 
