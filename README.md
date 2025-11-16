@@ -1,9 +1,11 @@
-# Parallel Matrix Computation Pipeline Using Taskflow
+![C++ Version](https://img.shields.io/badge/C%2B%2B-17-blue.svg)
+![Taskflow](https://img.shields.io/badge/Taskflow-Library-green.svg)
+![Build](https://img.shields.io/badge/Build-g++%20%7C%20CMake-orange.svg)
+![License](https://img.shields.io/badge/License-Academic%20Use-lightgrey.svg)
 
-## 1. Project Title
-Parallel Matrix Computation Pipeline Using Taskflow (Tile-Based Matrix Multiplication + Task Graph Execution)
+# ⚙️ Parallel Matrix Computation Pipeline Using Taskflow
 
-## 2. Introduction
+## 📘 Introduction
 This project demonstrates a modern parallel computing workflow using the Taskflow C++17 library. It implements tile-based (blocked) matrix multiplication and matrix addition inside a task dependency graph. The objective is to combine algorithmic optimization (tiling), concurrency (parallel tile execution), and structured scheduling (Taskflow DAG) to achieve fast, scalable, and correct matrix computations.
 
 The system performs:
@@ -14,13 +16,13 @@ The system performs:
 
 The method integrates blocked matrix multiplication, parallel C++ execution, and task-graph orchestration.
 
-## 3. Method Overview
+## 🧠 Method Overview
 Naive matrix multiplication is slow due to poor data locality. Blocked (tiled) GEMM restructures the algorithm to operate on small submatrices that fit into CPU cache. Each tile computes:
 C(I, J) += A(I, K) × B(K, J)
 
 Tiles are independent, allowing parallel execution. Taskflow expresses this as a Task Dependency Graph where parallelizable tile tasks are executed using subflows.
 
-## 4. Installation Instructions
+## 🛠️ Installation Instructions
 
 Install dependencies:
 ```bash
@@ -51,31 +53,33 @@ mkdir build && cd build
 cmake ..
 cmake --build .
 ```
-## 5. Usage
+## 🚀 Usage
 Default:
 ```bash
 ./taskflow_matrix
 ```
 
-Options: <br>
--n <size>   Matrix dimension <br>
--t <tile>   Tile size <br>
--s <seed>   Random seed <br>
---no-dot    Disable DAG output <br>
+Options: 
+```txt
+-n <size>   Matrix dimension 
+-t <tile>   Tile size 
+-s <seed>   Random seed 
+--no-dot    Disable DAG output
+```
 
 Example:
 ```bash
 ./taskflow_matrix -n 1024 -t 128 -s 42
 ```
 
-## 6. Real-World Applications
+## 🌍 Real-World Applications
 - HPC dense linear algebra  
 - Scientific computing  
 - CPU tensor kernels in ML frameworks  
 - DAG execution engines  
 - Performance-engineered C++ workloads  
 
-## 7. Features
+## ✨ Features
 - Taskflow DAG (A → {B, C} → D)
 - Tile-based parallel GEMM
 - Tile-based parallel matrix addition
@@ -85,7 +89,7 @@ Example:
 - DOT graph export
 - Fully configurable tile & matrix sizes
 
-## 8. Algorithm Explanation
+## 🧮 Algorithm Explanation
 - Blocked GEMM: <br>
 C(I,J) = ΣK A(I,K) × B(K,J) <br>
 Reduces cache misses; improves throughput; used in BLAS/MKL. <br>
@@ -99,41 +103,36 @@ One task per tile. Taskflow schedules tile tasks across CPU cores. <br>
 Sequential GEMM used as a reference.
 Floating-point tolerance 1e-6.
 
-## 9. Example Output Summary
-Matrix N=512, tile=64 <br>
-A: Generated matrices <br>
-C: Blocked addition complete <br>
-B: Blocked multiplication complete <br>
+## 📊Example Output Summary
+```txt
+Matrix N=512, tile=64 
+A: Generated matrices 
+C: Blocked addition complete 
+B: Blocked multiplication complete 
 
-Speedup, timing breakdown, and verification results printed. <br>
+Speedup, timing breakdown, and verification results printed. 
 
-DOT graph saved to taskflow_graph.dot <br>
-
-## 10. Learning Resources
-
-Blocked Matrix Multiplication:
-https://www.youtube.com/watch?v=tzYvXWNY0lU
-
-Parallel Matrix Multiply in C++:
-https://www.youtube.com/watch?v=oi1bqrkGZSA
-
-Task-Based Parallelism:
-https://www.youtube.com/watch?v=cNwU8jJf9p0
-
-Taskflow basics:
-https://github.com/taskflow/taskflow/tree/master/examples
-
-Modern C++ concurrency:
-https://www.youtube.com/watch?v=F6Ipn7gCOsY
-
-CPU cache-friendly programming:
-https://www.youtube.com/watch?v=WDIkqP4JbkE
-
-## 11. References
-Taskflow docs: https://taskflow.github.io/taskflow/
-Goto & van de Geijn (GEMM optimization)
-BLIS, OpenBLAS, MKL literature
+DOT graph saved to taskflow_graph.dot 
+```
 
 
-## 13. License
+## 📚 References
+
+1. **Taskflow Official Documentation**  
+   https://taskflow.github.io/taskflow/
+
+2. **Taskflow GitHub Repository (Examples & API Reference)**  
+   https://github.com/taskflow/taskflow
+
+3. **Blocked / Tiled Matrix Multiplication (GEMM) — Classical Literature**  
+   - Kazushige Goto & Robert A. van de Geijn, *Anatomy of High-Performance Matrix Multiplication*  
+   - BLIS Framework Documentation: https://github.com/flame/blis  
+   - OpenBLAS Reference: https://github.com/xianyi/OpenBLAS
+
+4. **C++17 Standard Library (Concurrency, Atomics, Memory Model)**  
+   https://en.cppreference.com/w/
+
+
+
+## 📄 License
 For academic and educational use.
