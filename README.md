@@ -31,7 +31,7 @@ sudo apt install g++ cmake git graphviz
 ```
 Clone this repository:
 ```bash
-git clone <your_repo_url> parallel-taskflow-pipeline
+git clone https://github.com/KundhanMiriyala/parallel-taskflow-case-study.git
 cd parallel-taskflow-pipeline
 ```
 
